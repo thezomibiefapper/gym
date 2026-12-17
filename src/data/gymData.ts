@@ -73,6 +73,37 @@ export const DISCIPLINES = [
   },
 ];
 
+/**
+ * Three real reviews from the gym's Google listing, kept verbatim.
+ * The remaining reviews on the listing are rating-only or not written reviews.
+ */
+export type Review = {
+  name: string;
+  stars: number;
+  text?: string;
+  meta: string;
+};
+
+export const REVIEWS: Review[] = [
+  {
+    name: 'Harish Baghel',
+    stars: 4,
+    text: 'All machines are new ad the environment also good. All guys are friendly and helpful',
+    meta: 'Google review',
+  },
+  {
+    name: 'Shivam Prajapati',
+    stars: 5,
+    text: 'A good gym',
+    meta: 'Local Guide · Google review',
+  },
+  {
+    name: 'Kaushik tiwari',
+    stars: 5,
+    meta: 'Google review',
+  },
+];
+
 export const PHOTOS = [
   { src: 'image_63f4ee34.png', title: 'The entrance', note: 'Pocket B, Sector 48', alt: 'Wolf Fitness Station storefront on the street', pos: 'center 30%' },
   { src: 'image_078dc82b.png', title: 'Spin bikes', note: 'Conditioning corner', alt: 'Two spin bikes in front of a graphic wall', pos: 'center 60%' },

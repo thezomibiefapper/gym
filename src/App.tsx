@@ -8,6 +8,7 @@ import { Header } from './components/Header';
 import { Hero } from './components/Hero';
 import { Marquee } from './components/Marquee';
 import { MobileBar } from './components/MobileBar';
+import { Reviews } from './components/Reviews';
 import { Training } from './components/Training';
 import { Visit } from './components/Visit';
 import { useReveal } from './hooks/useReveal';
@@ -32,6 +33,7 @@ export default function App() {
         <Hero />
         <Marquee />
         <Facts />
+        <Reviews />
         <Training />
         <Gallery />
         <Coach />

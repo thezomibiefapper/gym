@@ -89,6 +89,15 @@
     max-width: 520px;
   }
 
+  .rev-aside {
+    justify-self: start;
+    max-width: 540px;
+  }
+
+  .rev-static {
+    grid-template-columns: 1fr;
+  }
+
   .coach-grid {
     grid-template-columns: 1fr;
     gap: 48px;
@@ -352,6 +361,43 @@
 
   .sub {
     font-size: 15.5px;
+  }
+
+  .reviews {
+    padding: 64px 0 8px;
+  }
+
+  .rev-stage {
+    min-height: 470px;
+  }
+
+  .rev-card {
+    width: calc(100% - 24px);
+    padding: 24px 18px 20px;
+  }
+
+  .rev-hud {
+    left: 12px;
+    right: 12px;
+    top: 12px;
+  }
+
+  .rev-pip {
+    width: 22px;
+  }
+
+  .rev-ghost {
+    right: 0;
+    bottom: -22px;
+    font-size: 150px;
+  }
+
+  .rev-quote p {
+    max-width: none;
+  }
+
+  .rev-qmark {
+    display: none;
   }
 
   .mq-group span {
