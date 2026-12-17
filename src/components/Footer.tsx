@@ -50,7 +50,7 @@ export function Footer() {
 
         <div className="foot-bottom">
           <span>© {new Date().getFullYear()} Wolf Fitness Station · Patel Chowk, Faridabad</span>
-          <span>Mon to Sat 5:30 AM to 10:30 PM · Sun 7:30 AM to 12 PM</span>
+          <span>Mon to Sat 5:30 AM to 12 PM, 4 PM to 10 PM · Sun closed</span>
         </div>
       </div>
     </footer>

@@ -20,21 +20,26 @@ export const wa = (msg: string) => `https://wa.me/${GYM.phoneDigits}?text=${enco
 export const WA_DEFAULT = wa('Hi Wolf Fitness Station, I would like to know about membership.');
 export const WA_WIDGET = wa("Hi Ammy, I'd like to know more about membership at Wolf Fitness Station.");
 
-// open/close in minutes from midnight, Sunday = 0
-export const HOURS = [
-  { d: 1, day: 'Monday', open: 330, close: 1350 },
-  { d: 2, day: 'Tuesday', open: 330, close: 1350 },
-  { d: 3, day: 'Wednesday', open: 330, close: 1350 },
-  { d: 4, day: 'Thursday', open: 330, close: 1350 },
-  { d: 5, day: 'Friday', open: 330, close: 1350 },
-  { d: 6, day: 'Saturday', open: 330, close: 1350 },
-  { d: 0, day: 'Sunday', open: 450, close: 720 },
+// Opening slots in minutes from midnight, Sunday = 0. An empty list means closed all day.
+export type Slot = [number, number];
+const DAY: Slot[] = [[330, 720], [960, 1320]]; // 5:30 AM to 12 PM, 4 PM to 10 PM
+export const HOURS: { d: number; day: string; slots: Slot[] }[] = [
+  { d: 1, day: 'Monday', slots: DAY },
+  { d: 2, day: 'Tuesday', slots: DAY },
+  { d: 3, day: 'Wednesday', slots: DAY },
+  { d: 4, day: 'Thursday', slots: DAY },
+  { d: 5, day: 'Friday', slots: DAY },
+  { d: 6, day: 'Saturday', slots: DAY },
+  { d: 0, day: 'Sunday', slots: [] },
 ];
 
 export const fmt = (m: number) => {
   const h = Math.floor(m / 60);
   return `${h % 12 || 12}:${String(m % 60).padStart(2, '0')} ${h < 12 ? 'AM' : 'PM'}`;
 };
+
+export const slotsLabel = (slots: Slot[]) =>
+  slots.length ? slots.map(([o, c]) => `${fmt(o)} to ${fmt(c)}`).join(', ') : 'Closed';
 
 export const DISCIPLINES = [
   {

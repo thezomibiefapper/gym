@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState, type CSSProperties, type FormEvent } from 'react';
-import { GYM, HOURS, WA_DEFAULT, fmt, wa } from '../data/gymData';
+import { GYM, HOURS, WA_DEFAULT, fmt, slotsLabel, wa } from '../data/gymData';
 import { useNow } from '../hooks/useNow';
 import { ArrowUpRight, ChevronDown, MapPin, Phone, WhatsApp } from './Icons';
 
@@ -54,7 +54,7 @@ export function Visit() {
             <div className="hours">
               {HOURS.map((h) => {
                 const today = h.d === now.day;
-                const openNow = today && now.min >= h.open && now.min < h.close;
+                const openNow = today && h.slots.some(([o, c]) => now.min >= o && now.min < c);
                 return (
                   <div key={h.d} className={`hour-row ${today ? 'today' : ''}`}>
                     <span className="hour-day">
@@ -63,7 +63,7 @@ export function Visit() {
                       {openNow && <i className="live-dot" aria-label="Open now" />}
                     </span>
                     <span className="hour-time">
-                      {fmt(h.open)} <i>to</i> {fmt(h.close)}
+                      {slotsLabel(h.slots)}
                     </span>
                   </div>
                 );

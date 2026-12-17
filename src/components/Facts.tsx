@@ -17,12 +17,12 @@ const FACTS: Fact[] = [
   {
     icon: <Clock />,
     label: 'Monday to Saturday',
-    body: <>5:30 AM to 10:30 PM</>,
+    body: <>5:30 AM to 12 PM and 4 PM to 10 PM</>,
   },
   {
     icon: <Clock />,
     label: 'Sunday',
-    body: <>7:30 AM to 12:00 PM</>,
+    body: <>Closed</>,
   },
   {
     icon: <Phone />,

@@ -196,7 +196,7 @@ export function Header() {
               <WhatsApp /> WhatsApp
             </a>
           </div>
-          <p className="mmenu-note">Mon to Sat 5:30 AM to 10:30 PM · Sun 7:30 AM to 12 PM</p>
+          <p className="mmenu-note">Mon to Sat 5:30 AM to 12 PM, 4 PM to 10 PM · Sun closed</p>
         </nav>
       </div>
     </>
