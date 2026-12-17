@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { GYM, WA_DEFAULT, img } from '../data/gymData';
 import { ArrowUpRight, Phone, WhatsApp } from './Icons';
 
@@ -11,40 +11,47 @@ const NAV = [
 
 export function Header() {
   const [scrolled, setScrolled] = useState(false);
-  const [hidden, setHidden] = useState(false);
   const [open, setOpen] = useState(false);
   const [active, setActive] = useState('');
-  const lastY = useRef(0);
+  const headerRef = useRef<HTMLElement>(null);
+  const linksRef = useRef<HTMLElement>(null);
   const menuBtn = useRef<HTMLButtonElement>(null);
 
-  // Scrolled / hide-on-scroll-down header
+  // Glass state and the neon ribbon that drifts left as the page scrolls
   useEffect(() => {
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     let raf = 0;
     const onScroll = () => {
       if (raf) return;
       raf = requestAnimationFrame(() => {
         raf = 0;
-        const y = window.scrollY;
-        setScrolled(y > 24);
-        if (!open) setHidden(y > 560 && y > lastY.current + 4);
-        lastY.current = y;
+        const y = Math.max(0, window.scrollY);
+        setScrolled(y > 16);
+        if (reduceMotion) return;
+        const vw = window.innerWidth || 1;
+        const offset = (y * 0.62) % vw;
+        headerRef.current?.style.setProperty('--ribbon-x', `${(-offset).toFixed(1)}px`);
       });
     };
     window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onScroll);
     onScroll();
     return () => {
       window.removeEventListener('scroll', onScroll);
+      window.removeEventListener('resize', onScroll);
       cancelAnimationFrame(raf);
     };
-  }, [open]);
+  }, []);
 
-  // Highlight the nav link for the section in view
+  // Highlight the nav link for the section crossing the middle of the viewport
   useEffect(() => {
     if (!('IntersectionObserver' in window)) return;
     const io = new IntersectionObserver(
       (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) setActive(entry.target.id);
+        setActive((prev) => {
+          const entering = entries.find((entry) => entry.isIntersecting);
+          if (entering) return entering.target.id;
+          return entries.some((entry) => entry.target.id === prev && !entry.isIntersecting) ? '' : prev;
         });
       },
       { rootMargin: '-40% 0px -55% 0px', threshold: 0 },
@@ -55,6 +62,28 @@ export function Header() {
     });
     return () => io.disconnect();
   }, []);
+
+  // Measure the active link so the pill can slide between items
+  const measureNav = useCallback(() => {
+    const wrap = linksRef.current;
+    if (!wrap) return;
+    const link = active ? wrap.querySelector<HTMLAnchorElement>(`a[href="#${active}"]`) : null;
+    if (!link) {
+      wrap.dataset.active = 'false';
+      wrap.style.setProperty('--ind-w', '0px');
+      return;
+    }
+    wrap.dataset.active = 'true';
+    wrap.style.setProperty('--ind-x', `${link.offsetLeft}px`);
+    wrap.style.setProperty('--ind-w', `${link.offsetWidth}px`);
+  }, [active]);
+
+  useEffect(() => {
+    measureNav();
+    window.addEventListener('resize', measureNav);
+    document.fonts?.ready.then(measureNav).catch(() => {});
+    return () => window.removeEventListener('resize', measureNav);
+  }, [measureNav]);
 
   // Mobile menu: lock scroll + close on Escape
   useEffect(() => {
@@ -79,29 +108,40 @@ export function Header() {
   return (
     <>
       <header
+        ref={headerRef}
         id="site-header"
-        className={`hd ${scrolled ? 'is-stuck' : ''} ${hidden && !open ? 'is-hidden' : ''} ${open ? 'menu-open' : ''}`}
+        className={`hd ${scrolled ? 'is-stuck' : ''} ${open ? 'menu-open' : ''}`}
       >
         <div className="w nav">
-          <a className="brand" href="#top" aria-label="Wolf Fitness Station — home" onClick={closeMenu}>
+          <a className="brand" href="#top" aria-label="Wolf Fitness Station, home" onClick={closeMenu}>
             <span className="brand-mark">
               <img src={img('image_cda3f1ba.png')} alt="" />
             </span>
             <span className="brand-text">
-              <b>Wolf Fitness</b>
-              <small>Station · Sector 48</small>
+              <b>Wolf Fitness Station</b>
+              <small>Patel Chowk, Faridabad</small>
             </span>
           </a>
 
-          <nav className="links" aria-label="Primary">
+          <nav className="links" ref={linksRef} aria-label="Primary">
+            <span className="nav-indicator" aria-hidden="true" />
             {NAV.map((n) => (
-              <a key={n.id} href={`#${n.id}`} className={active === n.id ? 'active' : ''}>
+              <a
+                key={n.id}
+                href={`#${n.id}`}
+                className={active === n.id ? 'active' : ''}
+                aria-current={active === n.id ? 'location' : undefined}
+              >
                 {n.label}
               </a>
             ))}
           </nav>
 
           <div className="nav-actions">
+            <a className="nav-call" href={`tel:+${GYM.phoneDigits}`}>
+              <Phone width={15} height={15} />
+              <span>{GYM.phoneDisplay}</span>
+            </a>
             <a className="btn btn-sm nav-cta" href="#visit" data-magnetic>
               Book a visit <ArrowUpRight width={16} height={16} />
             </a>
@@ -118,6 +158,11 @@ export function Header() {
               <span />
             </button>
           </div>
+        </div>
+
+        <div className="hd-ribbon" aria-hidden="true">
+          <span className="hd-ribbon-glow" />
+          <span className="hd-ribbon-track" />
         </div>
       </header>
 
@@ -151,7 +196,7 @@ export function Header() {
               <WhatsApp /> WhatsApp
             </a>
           </div>
-          <p className="mmenu-note">Mon–Sat 5:30 AM – 10:30 PM · Sun 7:30 AM – 12 PM</p>
+          <p className="mmenu-note">Mon to Sat 5:30 AM to 10:30 PM · Sun 7:30 AM to 12 PM</p>
         </nav>
       </div>
     </>

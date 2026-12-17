@@ -113,22 +113,3 @@ export const Star = (p: P) => (
     <path d="M12 2.2l2.95 6.1 6.7.9-4.9 4.68 1.22 6.66L12 17.36 6.03 20.54 7.25 13.88 2.35 9.2l6.7-.9L12 2.2Z" />
   </svg>
 );
-
-export const Quote = (p: P) => (
-  <svg viewBox="0 0 24 24" width={18} height={18} fill="currentColor" aria-hidden {...p}>
-    <path d="M9.6 5.2C6 6.9 3.6 10 3.6 14.2c0 2.9 1.7 4.6 4 4.6 2 0 3.5-1.4 3.5-3.4 0-1.9-1.3-3.2-3.1-3.2-.3 0-.6 0-.8.1.4-1.9 1.8-3.4 3.8-4.4l-1.4-2.7Zm9.1 0c-3.6 1.7-6 4.8-6 9 0 2.9 1.7 4.6 4 4.6 2 0 3.5-1.4 3.5-3.4 0-1.9-1.3-3.2-3.1-3.2-.3 0-.6 0-.8.1.4-1.9 1.8-3.4 3.8-4.4l-1.4-2.7Z" />
-  </svg>
-);
-
-export const Pause = (p: P) => (
-  <svg {...base(p)} fill="currentColor" stroke="none">
-    <rect x="6.5" y="5" width="3.6" height="14" rx="1" />
-    <rect x="13.9" y="5" width="3.6" height="14" rx="1" />
-  </svg>
-);
-
-export const Play = (p: P) => (
-  <svg {...base(p)} fill="currentColor" stroke="none">
-    <path d="M8 5.4v13.2L19 12 8 5.4Z" />
-  </svg>
-);

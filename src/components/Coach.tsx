@@ -25,13 +25,14 @@ export function Coach() {
             <i>03</i> The coach
           </p>
           <h2 className="d h2" data-reveal style={{ '--d': '80ms' } as CSSProperties}>
-            Coach Ammy
+            Coached by
             <br />
-            runs this floor
+            Ammy Dhillon
           </h2>
           <p data-reveal style={{ '--d': '160ms' } as CSSProperties}>
-            {GYM.coach} founded Wolf Fitness Station and coaches here. Walk in, say what you want from training, and get
-            pointed to the right place to start. Ask about membership plans and current fees when you visit or message.
+            {GYM.coach} founded Wolf Fitness Station and still coaches on the floor. Not sure where to begin? Tell him
+            what you want to work on and he&rsquo;ll help you find a starting point. Ask about membership plans and
+            current fees when you visit, or send a message.
           </p>
 
           <div className="rate-card" data-reveal style={{ '--d': '240ms' } as CSSProperties}>

@@ -29,23 +29,23 @@ export function Hero() {
           <p className="hero-kicker">
             <span>Unisex gym</span>
             <i aria-hidden="true" />
-            Sector 48, Faridabad
+            Patel Chowk, Faridabad
           </p>
 
           <h1 className="hero-title d">
             <span className="line">
-              <span style={{ '--d': '120ms' } as CSSProperties}>Train with</span>
+              <span style={{ '--d': '120ms' } as CSSProperties}>Your gym in</span>
             </span>
             <span className="line">
               <span className="amber" style={{ '--d': '240ms' } as CSSProperties}>
-                the pack.
+                Faridabad.
               </span>
             </span>
           </h1>
 
           <p className="lead">
-            Strength, CrossFit, cardio, Zumba and yoga — coached on the floor in Sector 48. Walk in, say what you want
-            from training, and we&rsquo;ll point you to the right place to start.
+            Strength, CrossFit, cardio, Zumba and yoga, all at Patel Chowk in Faridabad. Drop in during opening hours
+            and we&rsquo;ll show you around.
           </p>
 
           <div className="cta">
@@ -68,7 +68,7 @@ export function Hero() {
             </div>
             <div className="meta-item">
               <b>5</b>
-              <span>disciplines, one floor</span>
+              <span>disciplines to try</span>
             </div>
             <div className="meta-item">
               <b>
@@ -87,7 +87,7 @@ export function Hero() {
               </defs>
               <text>
                 <textPath href="#ring-path" startOffset="0" textLength="572" lengthAdjust="spacing">
-                  WOLF FITNESS STATION • UNISEX GYM • SECTOR 48, FARIDABAD •
+                  WOLF FITNESS STATION • UNISEX GYM • PATEL CHOWK, FARIDABAD •
                 </textPath>
               </text>
             </svg>
@@ -96,7 +96,7 @@ export function Hero() {
             <div className="emblem-disc">
               <img
                 src={img('image_cda3f1ba.png')}
-                alt="Wolf Fitness Station logo — a snarling grey wolf inside an amber ring"
+                alt="Wolf Fitness Station wolf logo"
               />
             </div>
             <div className="emblem-chip chip-rating">

@@ -6,13 +6,13 @@ export function Band() {
     <section className="band" aria-label="Visit Wolf Fitness Station">
       <img className="band-wolf" src={img('image_cda3f1ba.png')} alt="" aria-hidden="true" />
       <div className="w band-inner">
-        <p className="band-kicker">Your first step is the door</p>
+        <p className="band-kicker">Still thinking it over?</p>
         <h2 className="d">
-          Walk in.
+          Come see
           <br />
-          Say hi.
+          the place
           <br />
-          <span>Train.</span>
+          <span>in person.</span>
         </h2>
         <div className="band-actions">
           <a className="btn btn-dark" href={WA_DEFAULT} target="_blank" rel="noopener" data-magnetic>

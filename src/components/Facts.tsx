@@ -10,7 +10,7 @@ const FACTS: Fact[] = [
     label: 'Where',
     body: (
       <a href={GYM.mapsUrl} target="_blank" rel="noopener">
-        Pocket B, SGM Nagar, Sector 48, Faridabad
+        Patel Chowk, Faridabad
       </a>
     ),
   },

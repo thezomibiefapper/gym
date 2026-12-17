@@ -21,13 +21,14 @@ export function Gallery() {
               <i>02</i> Inside
             </p>
             <h2 className="d h2">
-              Look around
+              Take a look
               <br />
-              before you join
+              inside
             </h2>
           </div>
           <p className="sub" data-reveal style={{ '--d': '120ms' } as CSSProperties}>
-            Real photos from the gym. Spin bikes, treadmills and open floor, in a space that stays open early and late.
+            A few real photos of the gym: the entrance, spin bikes, treadmills and the board outside. Click or tap any
+            photo to see it full screen.
           </p>
         </div>
 
@@ -39,6 +40,7 @@ export function Gallery() {
               className="gal-card"
               onClick={() => setIndex(i)}
               data-reveal
+              data-spotlight
               style={{ '--d': `${i * 90}ms` } as CSSProperties}
               aria-label={`Open photo full screen: ${p.title}`}
             >

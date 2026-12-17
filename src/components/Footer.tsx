@@ -7,18 +7,17 @@ export function Footer() {
       <div className="w">
         <div className="foot-top">
           <div className="foot-brand">
-            <a className="brand" href="#top" aria-label="Wolf Fitness Station — back to top">
+            <a className="brand" href="#top" aria-label="Wolf Fitness Station, back to top">
               <span className="brand-mark">
                 <img src={img('image_cda3f1ba.png')} alt="" />
               </span>
               <span className="brand-text">
-                <b>Wolf Fitness</b>
-                <small>Station · Sector 48</small>
+                <b>Wolf Fitness Station</b>
+                <small>Patel Chowk, Faridabad</small>
               </span>
             </a>
             <p>
-              Unisex gym in Pocket B, Sector 48, Faridabad. Strength, CrossFit, cardio, Zumba and yoga — coached on the
-              floor.
+              Unisex gym at Patel Chowk, Faridabad, with strength, CrossFit, cardio, Zumba and yoga under one roof.
             </p>
           </div>
 
@@ -50,8 +49,8 @@ export function Footer() {
         </div>
 
         <div className="foot-bottom">
-          <span>© {new Date().getFullYear()} Wolf Fitness Station · Sector 48, Faridabad</span>
-          <span>Mon–Sat 5:30 AM – 10:30 PM · Sun 7:30 AM – 12 PM</span>
+          <span>© {new Date().getFullYear()} Wolf Fitness Station · Patel Chowk, Faridabad</span>
+          <span>Mon to Sat 5:30 AM to 10:30 PM · Sun 7:30 AM to 12 PM</span>
         </div>
       </div>
     </footer>

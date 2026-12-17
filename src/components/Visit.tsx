@@ -40,8 +40,8 @@ export function Visit() {
             </h2>
           </div>
           <p className="sub" data-reveal style={{ '--d': '120ms' } as CSSProperties}>
-            Walk in during opening hours for a look around, or send a message and we&rsquo;ll pick it up on WhatsApp.
-            It&rsquo;s <b className="live-time">{fmt(now.min)}</b> in Faridabad right now.
+            Drop in during opening hours to see the gym, or send a message on WhatsApp. It&rsquo;s{' '}
+            <b className="live-time">{fmt(now.min)}</b> in Faridabad right now.
           </p>
         </div>
 
@@ -63,7 +63,7 @@ export function Visit() {
                       {openNow && <i className="live-dot" aria-label="Open now" />}
                     </span>
                     <span className="hour-time">
-                      {fmt(h.open)} <i>–</i> {fmt(h.close)}
+                      {fmt(h.open)} <i>to</i> {fmt(h.close)}
                     </span>
                   </div>
                 );
@@ -73,7 +73,7 @@ export function Visit() {
             <form className="form-card" onSubmit={submit}>
               <div className="form-head">
                 <h3 className="d">Ask about membership</h3>
-                <p>Tell us a little and we&rsquo;ll open WhatsApp with your message ready to send.</p>
+                <p>Fill in a few details and we&rsquo;ll open WhatsApp with your message ready to send.</p>
               </div>
 
               <label className="field">
@@ -126,7 +126,7 @@ export function Visit() {
                     or message {GYM.phoneDisplay}.
                   </>
                 ) : (
-                  'Nothing is stored on this site — WhatsApp just opens with your details filled in.'
+                  'Nothing is stored on this site. WhatsApp just opens with your details filled in.'
                 )}
               </p>
             </form>
@@ -157,7 +157,7 @@ export function Visit() {
                 <WhatsApp /> WhatsApp us
               </a>
             </div>
-            <p className="visit-note">Unisex gym · Pocket B, SGM Nagar, Sector 48, Faridabad, Haryana 121001</p>
+            <p className="visit-note">Unisex gym · {GYM.address}</p>
           </div>
         </div>
       </div>

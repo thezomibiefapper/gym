@@ -14,13 +14,13 @@ export function Training() {
               <i>01</i> Training
             </p>
             <h2 className="d h2">
-              Five ways
+              Ways to
               <br />
-              to work
+              train
             </h2>
           </div>
           <p className="sub" data-reveal style={{ '--d': '120ms' } as CSSProperties}>
-            Pick one or mix them. Not sure where to start? Tell the coaches your goal on your first visit.
+            Pick one or mix them. Not sure where to start? Tell the coaches what you want to work on when you visit.
           </p>
         </div>
 

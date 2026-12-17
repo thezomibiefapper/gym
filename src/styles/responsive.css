@@ -18,6 +18,10 @@
     display: none;
   }
 
+  .nav-call {
+    display: none;
+  }
+
   .menu-btn {
     display: inline-block;
   }
@@ -87,15 +91,6 @@
   .sub {
     justify-self: start;
     max-width: 520px;
-  }
-
-  .rev-aside {
-    justify-self: start;
-    max-width: 540px;
-  }
-
-  .rev-static {
-    grid-template-columns: 1fr;
   }
 
   .coach-grid {
@@ -254,24 +249,43 @@
 
 @media (max-width: 640px) {
   :root {
-    --header: 68px;
+    --header: 72px;
   }
 
   .w {
     width: min(1200px, calc(100% - 32px));
   }
 
+  .nav {
+    gap: 10px;
+  }
+
+  .brand {
+    gap: 10px;
+  }
+
   .brand-mark {
-    width: 38px;
-    height: 38px;
+    width: 40px;
+    height: 40px;
+  }
+
+  .hd.is-stuck .nav {
+    height: 62px;
+  }
+
+  .hd.is-stuck .brand-mark {
+    width: 36px;
+    height: 36px;
   }
 
   .brand-text b {
-    font-size: 21px;
+    font-size: 18.5px;
+    letter-spacing: 0.045em;
   }
 
   .brand-text small {
-    font-size: 8px;
+    font-size: 7.5px;
+    letter-spacing: 0.13em;
   }
 
   .nav-cta {
@@ -363,43 +377,6 @@
     font-size: 15.5px;
   }
 
-  .reviews {
-    padding: 64px 0 8px;
-  }
-
-  .rev-stage {
-    min-height: 470px;
-  }
-
-  .rev-card {
-    width: calc(100% - 24px);
-    padding: 24px 18px 20px;
-  }
-
-  .rev-hud {
-    left: 12px;
-    right: 12px;
-    top: 12px;
-  }
-
-  .rev-pip {
-    width: 22px;
-  }
-
-  .rev-ghost {
-    right: 0;
-    bottom: -22px;
-    font-size: 150px;
-  }
-
-  .rev-quote p {
-    max-width: none;
-  }
-
-  .rev-qmark {
-    display: none;
-  }
-
   .mq-group span {
     padding: 12px 18px 12px 0;
     gap: 18px;
@@ -484,6 +461,10 @@
   .foot-bottom {
     font-size: 10.5px;
     padding-right: 0;
+  }
+
+  .footer {
+    padding-bottom: 76px;
   }
 
   .lb {
@@ -606,6 +587,14 @@
 
   .coach-frame img {
     transform: none !important;
+  }
+
+  .hero-visual {
+    transform: none !important;
+  }
+
+  .gal-card::before {
+    display: none;
   }
 
   .cursor-glow {
